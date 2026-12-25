@@ -33,9 +33,9 @@
 * **Metadata:** Even with SSH, metadata is still visible (source/destination IPs, port numbers, packet timing, and packet sizes).
 * Discussed three example scenarios (a normal login, a burst of connection attempts, and unusual data leaving at night) and reasoned through what metadata alone can and cannot confirm.
 
-![Wireshark Follow TCP Stream showing plaintext Telnet session](../screenshots/telnet-tcp-stream.jpg)
+![Wireshark Follow TCP Stream showing plaintext Telnet session](sessions/screenshots/telnet-tcp-stream.jpg)
 
-![Wireshark Follow TCP Stream showing encrypted SSH negotiation](../screenshots/ssh-tcp-stream.jpg)
+![Wireshark Follow TCP Stream showing encrypted SSH negotiation](sessions/screenshots/ssh-tcp-stream.jpg)
 
 ## 5. Brute-Force Exercise (Red Team / Blue Team)
 
@@ -85,13 +85,13 @@ hydra -l msfadmin -P /tmp/mypasswords.txt -V -t 1 ssh://<target-ip>
 
 Hydra found the correct password (`msfadmin`) on the **4th attempt**.
 
-![Hydra SSH brute-force attempt with verbose output](../screenshots/hydra-ssh.png)
+![Hydra SSH brute-force attempt with verbose output](sessions/screenshots/hydra-ssh.png)
 
 ### Defender's View
 
 Reviewed `/var/log/auth.log` on the target to compare failed and successful SSH login attempts and their timestamps—the defender's view of the same attack.
 
-![auth.log showing failed and accepted SSH logins](../screenshots/auth-log.png)
+![auth.log showing failed and accepted SSH logins](sessions/screenshots/auth-log.png)
 
 ---
 
