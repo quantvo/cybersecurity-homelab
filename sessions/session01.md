@@ -35,7 +35,7 @@
 
 ![Wireshark Follow TCP Stream showing plaintext Telnet session](screenshots/telnet-tcp-stream.jpg)
 
-![Wireshark Follow TCP Stream showing encrypted SSH negotiation](/screenshots/ssh-tcp-stream.jpg)
+![Wireshark Follow TCP Stream showing encrypted SSH negotiation](screenshots/ssh-tcp-stream.jpg)
 
 ## 5. Brute-Force Exercise (Red Team / Blue Team)
 
