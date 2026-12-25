@@ -33,7 +33,10 @@
 * **Metadata:** Even with SSH, metadata is still visible (source/destination IPs, port numbers, packet timing, and packet sizes).
 * Discussed three example scenarios (a normal login, a burst of connection attempts, and unusual data leaving at night) and reasoned through what metadata alone can and cannot confirm.
 
-![Wireshark Follow TCP Stream showing plaintext Telnet session](screenshots/telnet-tcp-stream.jpg)
+<p align="center">
+  <img src="screenshots/telnet-tcp-stream.jpg" alt="Wireshark Follow TCP Stream showing plaintext Telnet session"><br>
+  <em>Figure 1: Wireshark Follow TCP Stream capturing a Telnet login in plain text.</em>
+</p>
 
 ![Wireshark Follow TCP Stream showing encrypted SSH negotiation](screenshots/ssh-tcp-stream.jpg)
 
