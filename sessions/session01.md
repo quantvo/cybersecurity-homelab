@@ -38,7 +38,10 @@
   <em>Figure 1: Wireshark Follow TCP Stream capturing a Telnet login in plain text.</em>
 </p>
 
-![Wireshark Follow TCP Stream showing encrypted SSH negotiation](screenshots/ssh-tcp-stream.jpg)
+<p align="center">
+  <img src="screenshots/ssh-tcp-stream.jpg" alt="Wireshark Follow TCP Stream showing encrypted SSH negotiation"><br>
+  <em>Figure 2: Wireshark Follow TCP Stream showing the SSH banner exchange and algorithm negotiation before traffic is encrypted.</em>
+</p>
 
 ## 5. Brute-Force Exercise (Red Team / Blue Team)
 
@@ -88,13 +91,19 @@ hydra -l msfadmin -P /tmp/mypasswords.txt -V -t 1 ssh://<target-ip>
 
 Hydra found the correct password (`msfadmin`) on the **4th attempt**.
 
-![Hydra SSH brute-force attempt with verbose output](screenshots/hydra-ssh.png)
+<p align="center">
+  <img src="screenshots/hydra-ssh.png" alt="Hydra SSH brute-force attempt with verbose output"><br>
+  <em>Figure 3: Hydra brute-forcing SSH with verbose output (<code>-V -t 1</code>), finding the password <code>msfadmin</code> on the 4th attempt.</em>
+</p>
 
 ### Defender's View
 
 Reviewed `/var/log/auth.log` on the target to compare failed and successful SSH login attempts and their timestamps—the defender's view of the same attack.
 
-![auth.log showing failed and accepted SSH logins](screenshots/auth-log.png)
+<p align="center">
+  <img src="screenshots/auth-log.png" alt="auth.log showing failed and accepted SSH logins"><br>
+  <em>Figure 4: The defender's view in <code>/var/log/auth.log</code> showing rapid failed SSH login attempts followed by an accepted session from <code>192.168.56.1</code>.</em>
+</p>
 
 ---
 
