@@ -1,5 +1,8 @@
 # Session 02: Automated Brute-Force Defense & Service Enumeration
 
+**Date:** 25-26 December 2026  
+
+---
 ## Objective
 Expand the isolated home lab with a dedicated blue-team VM (`ubuntu-defender`) to practice automated intrusion prevention with **Fail2ban**, then perform targeted enumeration, manual verification, defender log correlation, and mitigation analysis across three distinct exposed services on Metasploitable 2: **FTP (21)**, **SMTP (25)**, and **MySQL (3306)**.
 
