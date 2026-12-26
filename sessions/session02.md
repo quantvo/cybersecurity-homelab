@@ -95,7 +95,7 @@ Nmap revealed three notable findings:
 * **Expired certificate:** Self-signed certificate (`ubuntu804-base.localdomain`) expired in April 2010.
 
 <p align="center">
-  <img src="screenshots/nmap-smtp.png" alt="Nmap SMTP scan output showing VRFY and weak SSLv2 ciphers" width="800"><br>
+  <img src="screenshots/nmap-SMTP.png" alt="Nmap SMTP scan output showing VRFY and weak SSLv2 ciphers" width="800"><br>
   <em>Figure 4: Nmap scan of port 25 exposing VRFY support, deprecated SSLv2 ciphers, and an expired certificate.</em>
 </p>
 
