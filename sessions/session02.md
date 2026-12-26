@@ -170,10 +170,25 @@ Pressing **Enter** at the password prompt granted immediate `root` database acce
 
 ---
 
-## Summary of Findings & Controls
-| Target / Port | Vulnerability / Risk | Primary Blue-Team Control |
+## MITRE ATT&CK Mapping
+Mapping the lab activity to MITRE ATT&CK connects hands-on testing directly to standardized threat intelligence and detection engineering:
+
+| Lab Activity | Tactic | Technique ID & Name |
 | :--- | :--- | :--- |
-| `ubuntu-defender` / `22` | SSH brute-force attempts | Fail2ban `sshd` jail (automated IP ban after 5 failures) |
-| Metasploitable 2 / `21` | Anonymous FTP, plaintext traffic, `vsftpd 2.3.4` backdoor | Disable anonymous access, migrate to SFTP/FTPS, patch software |
-| Metasploitable 2 / `25` | SMTP `VRFY` user enumeration, SSLv2, expired cert | `disable_vrfy_command = yes`, enforce modern TLS & valid cert |
-| Metasploitable 2 / `3306` | Network-exposed MySQL with blank `root` password | Bind to `127.0.0.1`, enforce strong passwords, disable remote `root` |
+| Nmap service & version scanning (`-sV -sC`) | Discovery | `T1046` — Network Service Discovery |
+| Hydra SSH password guessing against `ubuntu-defender` | Credential Access | `T1110.001` — Brute Force: Password Guessing |
+| Unauthenticated MySQL `root` login & anonymous FTP | Initial Access | `T1078.001` — Valid Accounts: Default Accounts |
+| `vsftpd 2.3.4` backdoor exposure (`CVE-2011-2523`) | Initial Access | `T1190` — Exploit Public-Facing Application |
+| Manual SMTP `VRFY` username probing | Reconnaissance | `T1589.002` — Gather Victim Identity Information: Email Addresses |
+
+---
+
+## Vulnerability Triage & Risk Prioritization
+In a real environment, not every finding is fixed at once. Below is how these findings would be prioritized for a system owner based on **exploitability, network exposure, and impact** *(CVSS v3.1 base scores are estimated for misconfigurations without an assigned CVE)*:
+
+| Priority | Target / Port | Finding | Est. CVSS v3.1 | Triage Rationale | Primary Control / Fix |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| **1 (Immediate)** | Metasploitable 2 / `3306` | Exposed MySQL with blank `root` password | **9.8 (Critical)** | Direct, unauthenticated full database read/write/delete access over the network (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`). | Bind to `127.0.0.1`, set a strong `root` password, disable remote `root`, enforce least privilege. |
+| **2 (Immediate)** | Metasploitable 2 / `21` | `vsftpd 2.3.4` backdoor (`CVE-2011-2523`) + anonymous/plaintext FTP | **9.8 (Critical)** | Known compromised package allowing unauthenticated remote root shell on port `6200`, compounded by plaintext credentials. | Upgrade/replace `vsftpd 2.3.4`, set `anonymous_enable=NO`, migrate to SFTP/FTPS. |
+| **3 (Short-Term)** | Metasploitable 2 / `25` | SMTP `VRFY` user enumeration, SSLv2 ciphers, expired cert | **5.3 (Medium)** | Does not grant immediate access on its own, but leaks valid usernames for targeted attacks and weakens transport encryption. | Set `disable_vrfy_command = yes`, disable SSLv2/RC4/DES, deploy a valid TLS 1.2+ certificate. |
+| **Mitigated** | `ubuntu-defender` / `22` | SSH brute-force attempts | **Low (Residual)** | Active defense verified: Fail2ban `sshd` jail automatically banned Kali (`192.168.56.102`) after 5 failed attempts. | Keep Fail2ban active; harden further with SSH key-only auth and UFW allowlisting. |
