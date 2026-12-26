@@ -192,3 +192,15 @@ In a real environment, not every finding is fixed at once. Below is how these fi
 | **2 (Immediate)** | Metasploitable 2 / `21` | `vsftpd 2.3.4` backdoor (`CVE-2011-2523`) + anonymous/plaintext FTP | **9.8 (Critical)** | Known compromised package allowing unauthenticated remote root shell on port `6200`, compounded by plaintext credentials. | Upgrade/replace `vsftpd 2.3.4`, set `anonymous_enable=NO`, migrate to SFTP/FTPS. |
 | **3 (Short-Term)** | Metasploitable 2 / `25` | SMTP `VRFY` user enumeration, SSLv2 ciphers, expired cert | **5.3 (Medium)** | Does not grant immediate access on its own, but leaks valid usernames for targeted attacks and weakens transport encryption. | Set `disable_vrfy_command = yes`, disable SSLv2/RC4/DES, deploy a valid TLS 1.2+ certificate. |
 | **Mitigated** | `ubuntu-defender` / `22` | SSH brute-force attempts | **Low (Residual)** | Active defense verified: Fail2ban `sshd` jail automatically banned Kali (`192.168.56.102`) after 5 failed attempts. | Keep Fail2ban active; harden further with SSH key-only auth and UFW allowlisting. |
+
+---
+
+## Next Steps
+
+- Enable **UFW** with logging on `ubuntu-defender` and analyze firewall logs against reconnaissance scans from Kali.
+- Deploy **Snort** or **Suricata** on `ubuntu-defender` to write, trigger, and verify custom network detection rules (e.g., Nmap scans, SSH brute-force attempts, or exploit traffic).
+- Document the triggered alerts and investigation steps in a structured mini incident report.
+
+---
+
+> **Note:** All testing was performed against deliberately vulnerable or locally owned VMs on an isolated host-only network. Only run these tools against systems you own or have explicit permission to test.
