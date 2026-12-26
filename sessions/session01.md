@@ -106,7 +106,14 @@ Reviewed `/var/log/auth.log` on the target to compare failed and successful SSH 
 </p>
 
 ---
+## MITRE ATT&CK Mapping
 
+| Lab Activity | Tactic | Technique ID & Name |
+| :--- | :--- | :--- |
+| Nmap full-port & service scan (`-sV -p-`) | Discovery | `T1046` — Network Service Discovery |
+| Wireshark capture of plaintext Telnet credentials | Credential Access | `T1040` — Network Sniffing |
+| Hydra SSH dictionary attack (`-P /tmp/mypasswords.txt`) | Credential Access | `T1110.001` — Brute Force: Password Guessing |
+| Remote SSH login using default `msfadmin` credentials | Initial Access / Lateral Movement | `T1078.001` — Valid Accounts: Default Accounts (`T1021.004` — SSH) |
 ## Key Concepts Covered
 
 | Concept | In Short |
@@ -123,7 +130,7 @@ Reviewed `/var/log/auth.log` on the target to compare failed and successful SSH 
 ## Next Steps
 
 * Try detection tools such as **Fail2ban** or **Wazuh** to automatically flag the brute-force pattern just created.
-* Explore the remaining open ports found by Nmap (`ftp`, `smtp`, `mysql`, `vnc`, etc.) one at a time.
+* Explore the remaining open ports found by Nmap (`ftp`, `smtp`, `mysql`) one at a time.
 
 ---
 
