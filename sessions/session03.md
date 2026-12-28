@@ -1,6 +1,6 @@
-# Proxmox VE Homelab Setup Log
+# Session 03: Proxmox VE Homelab Setup
 
-Documentation of the hardware, installation process, and initial 24/7 server configuration for the cybersecurity homelab node (`pve`).
+Documentation of the hardware migration, Proxmox VE installation, 24/7 headless laptop configuration, and initial repository/system updates for the dedicated cybersecurity homelab node (`pve`).
 
 ---
 
@@ -19,7 +19,7 @@ Documentation of the hardware, installation process, and initial 24/7 server con
 * **Ethernet Adapter:** Conecto USB-C/USB-A 2.5 Gbps Ethernet Adapter (connected directly via USB-C for permanent 24/7 use)
 * **Network Cable:** Cat 6 UTP 26AWG Ethernet cable (connected to a router LAN port)
 * **Installation Media:** 64 GB USB flash drive
-* **OS Image:** Proxmox VE 9.3 (`proxmox-ve_9.3-1.iso`, Linux kernel `7.0.14-30-pve`)
+* **OS Image:** Proxmox VE 9.3 (`proxmox-ve_9.3-1.iso`, initial Linux kernel `7.0.14-30-pve`)
 
 ---
 
@@ -110,16 +110,58 @@ printf 'w /sys/class/power_supply/BAT0/charge_control_start_threshold - - - - 75
 
 ---
 
-## 5. Pending Verification & Next Steps
+### C. Automatic Console Screen Blanking
+Turns off the built-in laptop display after 60 seconds of inactivity while keeping local console access available if a key is pressed.
 
-* [ ] Confirm battery stops charging at 80% (`Not charging`):
-  ```bash
-  head -n 1 /sys/class/power_supply/BAT0/capacity /sys/class/power_supply/BAT0/status
-  ```
-* [ ] Confirm thresholds persist after a reboot:
-  ```bash
-  head -n 1 /sys/class/power_supply/BAT0/charge_control_*threshold
-  ```
-* [ ] Configure `no-subscription` Proxmox repository and run `apt update && apt upgrade -y`
-* [ ] Deploy **Pi-hole** in a lightweight LXC container with a static IP
-* [ ] Build out isolated cybersecurity lab VMs (Kali Linux, Metasploitable 2, Wazuh SIEM, etc.)
+**1. Add `consoleblank=60` to GRUB kernel parameters:**
+```bash
+sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT="\([^"]*\)"/GRUB_CMDLINE_LINUX_DEFAULT="\1 consoleblank=60"/' /etc/default/grub
+```
+
+**2. Verify `/etc/default/grub`:**
+```bash
+grep GRUB_CMDLINE_LINUX_DEFAULT /etc/default/grub
+```
+
+**3. Update GRUB and reboot:**
+```bash
+update-grub && reboot
+```
+
+**4. Verify active kernel parameter after reboot:**
+```bash
+cat /proc/cmdline
+```
+*(Confirmed `consoleblank=60` active and display blanking after 60 seconds.)*
+
+---
+
+## 5. APT Repository Configuration & System Upgrade
+
+By default, Proxmox VE 9.3 enables enterprise repositories (`deb822` `.sources` format under `/etc/apt/sources.list.d/`), which return `401 Unauthorized` without a paid subscription.
+
+### Repository Changes (`Node pve → Updates → Repositories`)
+* **Disabled:** `/etc/apt/sources.list.d/pve-enterprise.sources` (`https://enterprise.proxmox.com/debian/pve`)
+* **Disabled:** `/etc/apt/sources.list.d/ceph.sources` (`https://enterprise.proxmox.com/debian/ceph-tentacle`)
+* **Kept Enabled:** `/etc/apt/sources.list.d/debian.sources` (`trixie`, `trixie-updates`, `trixie-security`)
+* **Added & Enabled:** `pve-no-subscription` (`http://download.proxmox.com/debian/pve`, suite `trixie`)
+
+### Package Update & Full Upgrade
+Executed via Proxmox Web Shell (`apt full-upgrade` is used instead of `apt upgrade` to properly handle Proxmox kernel and dependency updates):
+
+```bash
+apt update && apt full-upgrade
+```
+
+Rebooted the host after upgrading and verified the running version with `pveversion`.
+
+---
+
+## 6. Checklist & Next Steps
+
+* [x] Configure lid-close ignore (`systemd-logind`)
+* [x] Configure persistent 75%–80% battery charge thresholds (`systemd-tmpfiles`)
+* [x] Enable 60-second automatic console screen blanking (`consoleblank=60`)
+* [x] Switch to `pve-no-subscription` repository and run `apt update && apt full-upgrade`
+* [ ] **Next (Session 04):** Deploy **Pi-hole** in a lightweight LXC container with a static IP
+* [ ] Rebuild and expand isolated cybersecurity lab VMs (Kali Linux, Metasploitable 2, Wazuh SIEM)
