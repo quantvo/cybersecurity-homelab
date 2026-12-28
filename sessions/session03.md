@@ -1,4 +1,7 @@
 # Session 03: Proxmox VE Homelab Setup
+**Date:** 28 December 2026  
+
+---
 
 Documentation of the hardware migration, Proxmox VE installation, 24/7 headless laptop configuration, system updates, and kernel/thermal troubleshooting for the dedicated cybersecurity homelab node (`pve`).
 
