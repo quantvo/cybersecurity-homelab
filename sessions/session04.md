@@ -6,6 +6,15 @@
 Deployment, network integration, and verification of **Pi-hole** as a network-level DNS sinkhole running inside an unprivileged Proxmox VE LXC container.
 
 ---
+## Overview: How Pi-hole Works
+
+Before a device can connect to a website or service, it queries a **DNS server** to translate the domain name (e.g., `vg.no`) into an IP address. **Pi-hole** sits between your devices and the internet as a **DNS sinkhole**:
+
+1. A client on the LAN sends a DNS query to Pi-hole (`192.168.1.100`).
+2. Pi-hole checks the requested domain against its blocklists:
+   * **Allowed domain:** Pi-hole forwards the query to the configured upstream DNS resolver (Cloudflare) and returns the real IP address to the client.
+   * **Blocked domain (ads, trackers, telemetry):** Pi-hole "sinkholes" the request by returning `0.0.0.0` (or `::` for IPv6) instead of a real IP.
+3. Because the client never receives a valid destination address, the unwanted content is never downloaded—blocking ads and telemetry at the network level, including in mobile apps and devices that do not support browser-based ad blockers.
 
 ## 1. Proxmox & LXC Setup
 
