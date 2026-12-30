@@ -162,7 +162,7 @@ Test-NetConnection -ComputerName <PIHOLE_IP> -Port 22
 ```
 
 <p align="center">
-  <img src="images/session05-firewall-verification.png" alt="Firewall verification" width="700"><br>
+  <img src="screenshots/firewall-verification.png" alt="Firewall verification" width="700"><br>
   <em>DNS (nrk.no) and ICMP allowed; SSH (port 22) dropped by Proxmox firewall.</em>
 </p>
 
