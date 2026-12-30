@@ -30,8 +30,13 @@ Originally started on my daily-driver laptop, the lab has now been migrated to a
 
 ## Roadmap
 
-* [x] **Session 01:** Initial isolated VirtualBox lab setup, Nmap reconnaissance, Wireshark traffic analysis (plaintext Telnet vs. encrypted SSH), SSH brute-force exercise, and authentication log review
-* [x] **Session 02:** Automated SSH brute-force prevention with Fail2ban, service enumeration and log correlation (FTP, SMTP, MySQL), MITRE ATT&CK mapping, and risk-prioritized vulnerability triage
-* [x] **Session 03:** Hardware migration to a dedicated ThinkPad running Proxmox VE 9.3—24/7 headless configuration (lid switch, battery thresholds, console screen blanking), `no-subscription` repository setup, and full system upgrade
-* [ ] **Session 04:** Deploy Pi-hole in a lightweight LXC container
-* [ ] Rebuild and expand isolated offensive/defensive lab VMs on Proxmox (Kali Linux, Metasploitable 2, Wazuh SIEM)
+## Roadmap
+
+- [x] **Session 01:** Initial isolated VirtualBox lab setup, Nmap reconnaissance, Wireshark traffic analysis (plaintext Telnet vs. encrypted SSH), SSH brute-force exercise, and authentication log review
+- [x] **Session 02:** Automated SSH brute-force prevention with Fail2ban, service enumeration and log correlation (FTP, SMTP, MySQL), MITRE ATT&CK mapping, and risk-prioritized vulnerability triage
+- [x] **Session 03:** Hardware migration to a dedicated ThinkPad running Proxmox VE 9.3—24/7 headless configuration (lid switch, battery thresholds, console screen blanking), `no-subscription` repository setup, and full system upgrade
+- [x] **Session 04:** Deploy Pi-hole as a network-level DNS sinkhole in an unprivileged Debian 13 LXC container (`nesting=1`), audit ISP router DNS/DHCP constraints, configure manual per-device DNS to avoid a household SPOF, add HaGeZi Multi PRO (Adblock syntax), and verify filtering via `nslookup` and Query Log
+- [ ] **Session 05:** Pair Pi-hole with Unbound as a local recursive DNS resolver (with DNSSEC validation) and harden the container using foundational `iptables` firewall rules with active `nmap`/`curl` verification
+- [ ] **Session 06:** Build an isolated offensive/defensive Proxmox subnet with **Kali Linux** and a modern **Ubuntu Server target VM** (hosting OWASP Juice Shop / DVWA in Docker), deploy **Suricata IDS**, trigger real network/web alerts, and write custom detection rules
+- [ ] **Session 07:** Deploy **Wazuh SIEM** to centralize authentication logs, firewall drops, and Suricata `eve.json` alerts from the isolated lab into a unified mini-SOC dashboard
+- [ ] **Session 08 *(Optional)*:** Expand the mini-SOC with a **Windows endpoint** (Sysmon + Wazuh agent) to practice Windows event log analysis and detection engineering
