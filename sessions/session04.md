@@ -151,15 +151,37 @@ Opening the Pi-hole **Query Log** confirmed active DNS filtering for the mobile 
 </p>
 
 ---
+## 5. Expanding Blocklists (HaGeZi Multi PRO)
 
-## 5. Key Takeaways & Next Steps
+To expand beyond the default StevenBlack list (85,524 exact domains) without overcomplicating maintenance, I evaluated two popular community approaches:
+* **Firebog "Ticked" (25 separate lists):** Granular per-category control, but relies mostly on exact-match `hosts` lists and requires maintaining 25 independent URLs.
+* **HaGeZi Multi PRO (1 consolidated list):** Actively maintained daily, aggregates ads, trackers, telemetry, scams, phishing, and malware, and uses **Adblock (ABP) syntax** (`||domain.com^`) to automatically block a domain along with all of its subdomains.
+
+I chose **HaGeZi Multi PRO (Adblock format)** as a balanced, low-maintenance baseline that stays well within the container's 512 MiB RAM allocation:
+
+```text
+[https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt](https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt)
+```
+
+### Applying & Verifying via Gravity Update
+After adding the list under **Lists** in the Pi-hole web UI, I ran **Tools → Update Gravity** (`pihole -g`) to download and compile the updated database:
+* **StevenBlack (default):** `85,524` exact domains
+* **HaGeZi Multi PRO:** `242,067` ABP-style domains
+* **Total active blocklist:** `327,591` unique domains
+
+<p align="center">
+  <img src="screenshots/pihole-gravity-update.png" alt="Pi-hole Gravity update output showing HaGeZi Multi PRO added" width="800"><br>
+  <em>Figure 4: Successful Gravity update compiling StevenBlack and HaGeZi Multi PRO (327,591 unique domains).</em>
+</p>
+
+## 6. Key Takeaways & Next Steps
 
 ### Takeaways
 * **LXC vs. VM/Docker:** LXC provides near-zero overhead and native LAN networking in Proxmox, making it ideal for core infrastructure like DNS.
 * **Debian 13 & `systemd 257`:** Newer systemd versions require `nesting=1` in unprivileged Proxmox LXC containers.
 * **Real-World Constraints:** ISP-locked routers often force a trade-off between full-network automation (Pi-hole DHCP) and household resilience (manual DNS).
+* **Blocklist Strategy:** A single consolidated Adblock-syntax list (HaGeZi Multi PRO) catches subdomains automatically and is easier to maintain than managing dozens of exact-match `hosts` lists.
 
 ### Next Steps
-* Add curated community blocklists and fine-tune allowlists if any legitimate services break.
 * Explore pairing Pi-hole with **Unbound** as a local recursive DNS resolver.
 * Continue building out defensive services on Proxmox (e.g., Fail2ban, Wazuh).
