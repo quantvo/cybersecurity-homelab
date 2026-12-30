@@ -7,7 +7,7 @@ Eliminated third-party upstream DNS providers by deploying **Unbound** as a loca
 
 ---
 
-## Overview: What Is Unbound? Why Pair It With Pi-hole?
+## What Is Unbound? Why Pair It With Pi-hole?
 
 DNS (Domain Name System) translates human-readable domain names into IP addresses. 
 A recursive resolver handles this lookup in steps: it starts by querying a root DNS server, 
