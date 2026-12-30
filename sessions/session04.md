@@ -141,8 +141,13 @@ Opening the Pi-hole **Query Log** confirmed active DNS filtering for the mobile 
 * `firebaselogging.googleapis.com` & `crashlyticsreports-pa.googleapis.com` (app telemetry & crash reporting)
 
 <p align="center">
+  <img src="screenshots/pihole-dashboard.png" alt="Pi-hole web dashboard showing active DNS filtering" width="800"><br>
+  <em>Figure 2: Pi-hole dashboard showing total queries, blocked percentage, and active clients.</em>
+</p>
+
+<p align="center">
   <img src="screenshots/pihole-query-log.png" alt="Pi-hole Query Log blocking mobile telemetry" width="800"><br>
-  <em>Figure 2: Pi-hole Query Log showing blocked telemetry domains from the mobile client (192.168.1.50).</em>
+  <em>Figure 3: Pi-hole Query Log showing blocked telemetry domains from the mobile client (192.168.1.50).</em>
 </p>
 
 ---
