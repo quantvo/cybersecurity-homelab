@@ -156,18 +156,15 @@ Enabled all three required Proxmox firewall switches in order:
 Tested allowed vs. dropped services from a Windows PC on the LAN:
 
 ```powershell
-# 1. Allowed DNS still resolves
 nslookup nrk.no <PIHOLE_IP>
-# Result: Resolved normally via pi.hole
-
-# 2. Allowed ICMP echo-request succeeds
 ping -n 2 <PIHOLE_IP>
-# Result: 2/2 replies (3-4 ms)
-
-# 3. Blocked SSH (listening inside CT 100, dropped by Proxmox firewall)
 Test-NetConnection -ComputerName <PIHOLE_IP> -Port 22
-# Result: PingSucceeded : True | TcpTestSucceeded : False
 ```
+
+<p align="center">
+  <img src="images/session05-firewall-verification.png" alt="Firewall verification" width="700"><br>
+  <em>DNS (nrk.no) and ICMP allowed; SSH (port 22) dropped by Proxmox firewall.</em>
+</p>
 
 ---
 
