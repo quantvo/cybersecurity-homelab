@@ -10,7 +10,7 @@ Originally started on my daily-driver laptop, the lab has now been migrated to a
 
 * **Model:** Lenovo ThinkPad P1 Gen 4
 * **CPU:** 11th Gen Intel Core i7-11850H @ 2.50 GHz (8 cores / 16 threads)
-* **RAM:** 32 GB
+* **RAM:** 32 GB (2 × 16 GB Samsung DDR4-3200)
 * **Storage:** 512 GB NVMe SSD
 * **Hypervisor:** Proxmox VE 9.3 (`no-subscription` repo, fully updated)
 * **Networking:** Conecto USB-C 2.5 Gbps Ethernet Adapter (Cat 6)
