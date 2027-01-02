@@ -7,6 +7,8 @@ This lab demonstrates a full blue-team detection and response workflow inside an
 
 ## Lab Architecture & Network Isolation
 
+> **Prerequisites:** Full Proxmox SDN, `lab-isolation` firewall, and VM provisioning steps are documented in the [Lab Architecture & Environment Setup](../docs/lab-setup.md).
+
 | Component | Role | OS / Stack | Lab IP |
 | :--- | :--- | :--- | :--- |
 | **Proxmox SDN (`labzone` / `vnetlab`)** | Isolated Simple Zone w/ SNAT | Proxmox VE 9.3 | `10.10.60.0/24` |
