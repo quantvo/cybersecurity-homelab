@@ -1,4 +1,5 @@
 # Session 06: Isolated Attack Lab, Custom Suricata IDS Detection & Docker-Aware `iptables` Containment
+**Date:** 1-2 January 2027
 
 ## Overview
 This lab demonstrates a full blue-team detection and response workflow inside an isolated Proxmox VE network: deploying a containerized web application (**OWASP Juice Shop**), running controlled reconnaissance and SQL injection (SQLi) probes from **Kali Linux**, identifying a real detection blind spot in the default **Suricata ET Open** ruleset, engineering and validating a custom Suricata signature, and executing host-level active containment with raw **`iptables`** (specifically addressing the Docker `PREROUTING` bypass).
