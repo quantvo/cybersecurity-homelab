@@ -30,8 +30,6 @@ Originally started on my daily-driver laptop, the lab has now been migrated to a
 
 ## Roadmap
 
-## Roadmap
-
 - [x] **Session 01:** Initial isolated VirtualBox lab setup, Nmap reconnaissance, Wireshark traffic analysis (plaintext Telnet vs. encrypted SSH), SSH brute-force exercise, and authentication log review
 - [x] **Session 02:** Automated SSH brute-force prevention with Fail2ban, service enumeration and log correlation (FTP, SMTP, MySQL), MITRE ATT&CK mapping, and risk-prioritized vulnerability triage
 - [x] **Session 03:** Hardware migration to a dedicated ThinkPad running Proxmox VE 9.3—24/7 headless configuration (lid switch, battery thresholds, console screen blanking), `no-subscription` repository setup, and full system upgrade
