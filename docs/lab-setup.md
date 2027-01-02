@@ -20,6 +20,13 @@ This guide walks through building the entire isolated cybersecurity homelab from
   <img src="images/lab-architecture.png" alt="Proxmox VE 9.3 Lab Network Architecture" width="600">
 </p>
 
+The lab runs on a dedicated **Proxmox VE 9.3** hypervisor on the home LAN (`192.168.X.0/24`) and uses a layered network design to safely emulate attacks without exposing the physical household network:
+
+* **Isolated Virtual Network (`labzone` / `vnetlab`):** All lab VMs sit inside a Proxmox SDN Simple Zone on the `10.10.60.0/24` subnet (gateway `10.10.60.1`). SNAT is enabled at the Proxmox host so VMs can pull OS updates, Docker images, and Suricata rulesets from the internet without being directly reachable from the home LAN.
+* **Egress Segmentation (`lab-isolation`):** A Proxmox Datacenter Security Group attached to each VM explicitly drops outbound traffic destined for `192.168.X.0/24` and the Proxmox management interface. This closes the common SNAT routing loophole while keeping internal lab traffic (`10.10.60.0/24`) and outbound internet access intact.
+* **Target & Blue-Team Sensor (`VM 101` — `ubuntu-target`, `10.10.60.10`):** Hosts a containerized **OWASP Juice Shop** web application on port `3000`, monitors live traffic on `ens18` with **Suricata IDS** (`eve.json`), and enforces host- and container-level active containment via raw **`iptables`** (`INPUT` and `DOCKER-USER` chains).
+* **Adversary Simulator (`VM 102` — `kali-attacker`, `10.10.60.20`):** Generates controlled reconnaissance, web probes, and SQL injection payloads against `ubuntu-target` to validate IDS detection coverage and firewall containment rules.
+
 ---
 
 ## Step 1: Create the Isolated Virtual Network (Proxmox SDN)
