@@ -279,3 +279,8 @@ Always take snapshots with **Include RAM unchecked** before major changes so you
 | `VM 101` (`ubuntu-target`) | `juiceshop-suricata-ready` | Ubuntu 24.04.5 LTS, Docker + Juice Shop (`:3000`), Suricata IDS with ET Open ruleset active |
 | `VM 101` (`ubuntu-target`) | `session06-complete` | Juice Shop + Suricata ET Open + validated custom SQLi rule (`sid:1000001`), clean `iptables` state |
 | `VM 102` (`kali-attacker`) | `kali-clean-baseline` | Isolated Kali Linux configured on `10.10.60.20/24` with verified connectivity to `VM 101` |
+
+---
+
+## Lab Sessions Using This Environment
+* [Session 06: Custom Suricata IDS Detection & Docker-Aware iptables Containment](../sessions/session-06.md)
